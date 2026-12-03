@@ -12,9 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_NAME = "props-grok-plugin"
-PROD_MCP_URL = "https://mcp.propsgamify.com/mcp"
+PROD_MCP_URL = "https://props-grok-mcp.web.app/mcp"
 TEST_MCP_URL = "https://props-grok-mcp-test.web.app/mcp"
-PROD_MCP_HOST = "mcp.propsgamify.com"
+PROD_MCP_HOST = "props-grok-mcp.web.app"
 TEST_MCP_HOST = "props-grok-mcp-test.web.app"
 OAUTH_HOST = "props-grok-oauth-test.web.app"
 GOOGLE_HOST = "accounts.google.com"

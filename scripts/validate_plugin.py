@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 PLUGIN_NAME = "props-grok-plugin"
-PROD_MCP_URL = "https://mcp.propsgamify.com/mcp"
+PROD_MCP_URL = "https://props-grok-mcp.web.app/mcp"
 TEST_MCP_URL = "https://props-grok-mcp-test.web.app/mcp"
 TOOLS_LIST_REL = "scripts/tools_list.json"
 

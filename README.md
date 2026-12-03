@@ -39,7 +39,7 @@ No API keys. Tokens stay in Cursor's MCP auth store.
 
 Production Streamable HTTP (this is what `mcp.json` and `.mcp.json` ship):
 
-`https://mcp.propsgamify.com/mcp`
+`https://props-grok-mcp.web.app/mcp`
 
 ### Test build
 
@@ -75,7 +75,8 @@ The plugin does **not** keep all traffic under `propsgamify.com`. Hosts it uses:
 
 | Host | Role |
 |------|------|
-| `mcp.propsgamify.com` | Production MCP |
+| `props-grok-mcp.web.app` | Production MCP |
+| `props-grok-oauth.web.app` | Production Props OAuth authorization server (not under `propsgamify.com`) |
 | `props-grok-mcp-test.web.app` | Test-build MCP |
 | `props-grok-oauth-test.web.app` | Props OAuth authorization server (not under `propsgamify.com`) |
 | `accounts.google.com` | Google sign-in (required during the browser OAuth flow) |
