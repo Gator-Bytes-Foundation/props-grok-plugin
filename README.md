@@ -4,7 +4,7 @@ Official **Props (Gamify Life)** plugin: skills plus MCP config for the Props ga
 
 v1 is **read-only**. The plugin talks to the hosted Props MCP server — no API keys and no plugin variables.
 
-This repo also keeps a [Grok Build](https://github.com/xai-org/plugin-marketplace) manifest under `.grok-plugin/` that points at the same production MCP URL.
+This repo also keeps a [Grok Build](https://github.com/xai-org/plugin-marketplace) manifest under `.grok-plugin/` that points at the same shipped MCP URL.
 
 ## Install
 
@@ -37,17 +37,15 @@ No API keys. Tokens stay in Cursor's MCP auth store.
 
 ## MCP server
 
-Production Streamable HTTP (this is what `mcp.json` and `.mcp.json` ship):
-
-`https://mcp.propsgamify.com/mcp`
-
-### Test build
-
-To point a local checkout at the hosted test MCP instead of production, use:
+**Live host (until prod DNS exists):** Streamable HTTP at
 
 `https://props-grok-mcp-test.web.app/mcp`
 
-A ready-made config is in `mcp.test.json`. Copy it over `mcp.json` and set the same `url` in `.mcp.json` in your local checkout only — do not commit that swap. OAuth for the test MCP is discovered automatically from `https://props-grok-oauth-test.web.app`.
+That is what `mcp.json` and `.mcp.json` ship today. OAuth is discovered from `https://props-grok-oauth-test.web.app`.
+
+Intended production hosts (`https://mcp.propsgamify.com/mcp`, `https://oauth.propsgamify.com`) are **not deployed yet**. Flip these files when Logan maps Hosting + DNS on prod.
+
+`mcp.test.json` matches the same live test URL for local experiments.
 
 ## Tools (v1, read-only)
 
@@ -75,8 +73,8 @@ The plugin does **not** keep all traffic under `propsgamify.com`. Hosts it uses:
 
 | Host | Role |
 |------|------|
-| `mcp.propsgamify.com` | Production MCP |
-| `props-grok-mcp-test.web.app` | Test-build MCP |
+| `mcp.propsgamify.com` | Intended production MCP (not live yet) |
+| `props-grok-mcp-test.web.app` | Live test MCP (shipped in plugin configs) |
 | `props-grok-oauth-test.web.app` | Props OAuth authorization server (not under `propsgamify.com`) |
 | `accounts.google.com` | Google sign-in (required during the browser OAuth flow) |
 

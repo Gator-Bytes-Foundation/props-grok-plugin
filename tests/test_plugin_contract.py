@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_NAME = "props-grok-plugin"
 PROD_MCP_URL = "https://mcp.propsgamify.com/mcp"
 TEST_MCP_URL = "https://props-grok-mcp-test.web.app/mcp"
+SHIPPED_MCP_URL = TEST_MCP_URL
 PROD_MCP_HOST = "mcp.propsgamify.com"
 TEST_MCP_HOST = "props-grok-mcp-test.web.app"
 OAUTH_HOST = "props-grok-oauth-test.web.app"
@@ -93,11 +94,15 @@ class ToolsListSourceOfTruthTests(unittest.TestCase):
 
 
 class PrivacyAndSkillWordingTests(unittest.TestCase):
-    def test_readme_keeps_prod_mcp_url(self):
+    def test_readme_and_manifests_ship_live_test_mcp_until_prod_dns(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(SHIPPED_MCP_URL, text)
         self.assertIn(PROD_MCP_URL, text)
+        self.assertIn("not deployed yet", text.lower())
         mcp = json.loads((ROOT / "mcp.json").read_text(encoding="utf-8"))
-        self.assertEqual(mcp["mcpServers"]["props"]["url"], PROD_MCP_URL)
+        self.assertEqual(mcp["mcpServers"]["props"]["url"], SHIPPED_MCP_URL)
+        grok_mcp = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
+        self.assertEqual(grok_mcp["mcpServers"]["props"]["url"], SHIPPED_MCP_URL)
 
     def test_readme_documents_test_build_url(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -147,11 +152,11 @@ class ValidatorNameAlignmentTests(unittest.TestCase):
             (root / ".cursor-plugin/plugin.json").write_text(json.dumps(cursor), encoding="utf-8")
             (root / ".grok-plugin/plugin.json").write_text(json.dumps(grok), encoding="utf-8")
             (root / "mcp.json").write_text(
-                json.dumps({"mcpServers": {"props": {"url": PROD_MCP_URL}}}),
+                json.dumps({"mcpServers": {"props": {"url": SHIPPED_MCP_URL}}}),
                 encoding="utf-8",
             )
             (root / ".mcp.json").write_text(
-                json.dumps({"mcpServers": {"props": {"url": PROD_MCP_URL}}}),
+                json.dumps({"mcpServers": {"props": {"url": SHIPPED_MCP_URL}}}),
                 encoding="utf-8",
             )
             (root / "scripts/tools_list.json").write_text(

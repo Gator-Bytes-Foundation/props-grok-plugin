@@ -2,7 +2,7 @@
   "mcpServers": {
     "props": {
       "type": "http",
-      "url": "https://mcp.propsgamify.com/mcp"
+      "url": "https://props-grok-mcp-test.web.app/mcp"
     }
   }
 }
