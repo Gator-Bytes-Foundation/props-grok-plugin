@@ -37,9 +37,11 @@ No API keys. Tokens stay in Cursor's MCP auth store.
 
 ## MCP server
 
-Production Streamable HTTP (this is what `mcp.json` and `.mcp.json` ship):
+**Shipped after prod cutover:** Streamable HTTP at
 
 `https://mcp.propsgamify.com/mcp`
+
+OAuth is discovered from `https://oauth.propsgamify.com`. That is what `mcp.json` and `.mcp.json` ship. Do **not** merge [plugin PR #2](https://github.com/Gator-Bytes-Foundation/props-grok-plugin/pull/2) (test URL workaround) once this cutover lands; close it instead.
 
 ### Test build
 
@@ -75,9 +77,10 @@ The plugin does **not** keep all traffic under `propsgamify.com`. Hosts it uses:
 
 | Host | Role |
 |------|------|
-| `mcp.propsgamify.com` | Production MCP |
+| `mcp.propsgamify.com` | Production MCP (shipped) |
+| `oauth.propsgamify.com` | Production Props OAuth authorization server |
 | `props-grok-mcp-test.web.app` | Test-build MCP |
-| `props-grok-oauth-test.web.app` | Props OAuth authorization server (not under `propsgamify.com`) |
+| `props-grok-oauth-test.web.app` | Test Props OAuth authorization server (not under `propsgamify.com`) |
 | `accounts.google.com` | Google sign-in (required during the browser OAuth flow) |
 
 See [props.marketing](https://props.marketing) for privacy and terms.
