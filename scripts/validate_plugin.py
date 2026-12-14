@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_NAME = "props-grok-plugin"
 PROD_MCP_URL = "https://mcp.propsgamify.com/mcp"
 TEST_MCP_URL = "https://props-grok-mcp-test.web.app/mcp"
+# After prod MCP cutover, ship prod. Do not merge props-grok-plugin #2 (test URL).
+SHIPPED_MCP_URL = PROD_MCP_URL
 TOOLS_LIST_REL = "scripts/tools_list.json"
 
 CURSOR_FIELDS = {
@@ -254,12 +256,12 @@ def validate(root: Path) -> list[str]:
         )
 
     mcp = _load_json(root, "mcp.json", errors)
-    if isinstance(mcp, dict) and _mcp_url(mcp) != PROD_MCP_URL:
-        errors.append(f"mcp.json: props.url must be {PROD_MCP_URL}")
+    if isinstance(mcp, dict) and _mcp_url(mcp) != SHIPPED_MCP_URL:
+        errors.append(f"mcp.json: props.url must be {SHIPPED_MCP_URL}")
 
     grok_mcp = _load_json(root, ".mcp.json", errors)
-    if isinstance(grok_mcp, dict) and _mcp_url(grok_mcp) != PROD_MCP_URL:
-        errors.append(f".mcp.json: props.url must be {PROD_MCP_URL}")
+    if isinstance(grok_mcp, dict) and _mcp_url(grok_mcp) != SHIPPED_MCP_URL:
+        errors.append(f".mcp.json: props.url must be {SHIPPED_MCP_URL}")
 
     test_mcp_path = root / "mcp.test.json"
     if test_mcp_path.is_file():
